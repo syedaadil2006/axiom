@@ -4,7 +4,7 @@ from dataclasses import dataclass, field
 
 # (category, pattern, mode, references) — first match by priority order wins; extras are unioned.
 RULES = [
-    ("security", r"\b(secret|password|token|api key|auth|vulnerab|injection|exploit|cve|encrypt|deploy|credential)", "security", ["security"]),
+    ("security", r"\b(secret|password|(?:auth|access|bearer|api|github|jwt|leaked|session) tokens?|api key|auth|vulnerab|injection|exploit|cve|encrypt|deploy|credential)", "security", ["security"]),
     ("product", r"\b(startup|product|invent|business idea|app idea|platform for|launch|market)", "responsible-innovation", ["product-impact"]),
     ("debug", r"\b(bug|error|fail|crash|exception|traceback|broken|fix|debug|not working)", "recovery", ["recovery", "execution"]),
     ("architecture", r"\b(architect|design (a|the) system|large app|microservice|scal|full[- ]stack|build (an?|the) (app|application|system|platform))", "deep", ["execution", "security"]),

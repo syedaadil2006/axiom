@@ -180,3 +180,25 @@ def test_cli_smoke(tmp_path, monkeypatch, capsys):
     capsys.readouterr()
     main(["dna", "show"])
     assert '"lang": "python"' in capsys.readouterr().out
+
+
+# ---- regressions
+def test_token_usage_is_efficiency_not_security():
+    assert route("reduce my token usage").mode == "eco"
+    assert route("rotate the leaked github token").mode == "security"
+
+
+def test_impact_matches_whole_words_only():
+    assert impact.assess("a tool to aim the air conditioner")["flagged_dimensions"] == []
+    assert impact.assess("an apply form")["flagged_dimensions"] == []
+    assert "misuse" in impact.assess("an AI that generates faces")["flagged_dimensions"]
+
+
+def test_cli_rejects_missing_args(tmp_path, monkeypatch):
+    monkeypatch.setenv("AXIOM_HOME", str(tmp_path))
+    assert main(["dna", "set"]) == 2
+    assert main(["dna", "set", "k"]) == 2
+    assert main(["dna", "import"]) == 2
+    assert main(["dna", "import", str(tmp_path / "missing.json")]) == 2
+    assert main(["memory", "add"]) == 2
+    assert Store(str(tmp_path / "axiom.db")).dna() == {}

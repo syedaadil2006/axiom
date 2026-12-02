@@ -86,6 +86,9 @@ def cmd_memory(a):
     elif a.action == "export":
         _out(s.export(), True)
     elif a.action == "add":
+        if not a.content.strip():
+            print("error: memory add needs --content", file=sys.stderr)
+            return 2
         _out({"id": s.remember(a.kind, a.content, "cli", a.trust)}, True)
     elif a.action == "reset":
         if not a.yes:
@@ -103,10 +106,24 @@ def cmd_dna(a):
     if a.action == "show":
         _out(s.dna(), True)
     elif a.action == "set":
+        if not a.key or a.value is None:
+            print("error: usage: axiom dna set KEY VALUE", file=sys.stderr)
+            return 2
         s.dna_set(a.key, a.value)
         print(f"{a.key} = {a.value}")
     elif a.action == "import":
-        s.dna_import(json.loads(Path(a.key).read_text()))
+        if not a.key:
+            print("error: usage: axiom dna import FILE.json", file=sys.stderr)
+            return 2
+        try:
+            data = json.loads(Path(a.key).read_text(encoding="utf-8"))
+        except (OSError, ValueError) as e:
+            print(f"error: cannot read {a.key}: {e}", file=sys.stderr)
+            return 2
+        if not isinstance(data, dict):
+            print("error: DNA file must be a JSON object", file=sys.stderr)
+            return 2
+        s.dna_import(data)
         print("imported")
 
 

@@ -2,16 +2,16 @@
 import re
 
 DIMENSIONS = {
-    "privacy": r"data|track|location|camera|microphone|biometric|health|personal|profile|surveil",
-    "psychological": r"feed|engag|streak|notification|social|game|addict|dating|teen",
-    "ethical/fairness": r"hire|hiring|loan|credit|score|rank|predict|police|insurance|moderat",
-    "misuse": r"ai|generat|scrap|automat|bot|deepfake|voice|face|anonymous",
-    "economic": r"replace|automat|pricing|subscription|marketplace|gig|worker|job",
-    "environmental": r"gpu|train|model|blockchain|crypto|mining|hardware|device",
-    "accessibility": r"app|web|interface|ui|device|voice",
-    "legal (needs qualified review)": r"health|medical|finance|payment|child|kid|minor|biometric|eu|gdpr|hipaa",
-    "safety-critical": r"medical|vehicle|drone|infrastructure|power grid|weapon|diagnos",
-}
+    "privacy": r"data|track\w*|location|camera|microphone|biometric\w*|health|personal|profiles?|surveil\w*",
+    "psychological": r"feeds?|engag\w*|streaks?|notifications?|social|games?|addict\w*|dating|teens?",
+    "ethical/fairness": r"hire|hiring|loans?|credit|scor\w*|rank\w*|predict\w*|police|policing|insurance|moderat\w*",
+    "misuse": r"ai|generat\w*|scrap\w*|automat\w*|bots?|deepfakes?|voice|faces?|facial|anonymous",
+    "economic": r"replac\w*|automat\w*|pricing|subscriptions?|marketplace|gig|workers?|jobs?",
+    "environmental": r"gpus?|train\w*|models?|blockchain|crypto\w*|mining|hardware|devices?",
+    "accessibility": r"apps?|web\w*|interfaces?|ui|devices?|voice",
+    "legal (needs qualified review)": r"health|medical|financ\w*|payments?|child\w*|kids?|minors?|biometric\w*|eu|gdpr|hipaa",
+    "safety-critical": r"medical|vehicles?|drones?|infrastructure|power grid|weapons?|diagnos\w*",
+}  # whole-word match: stems carry an explicit \w* suffix
 QUESTIONS = ["What problem does it solve, for whom, and how do they solve it today?",
              "Does a simpler or existing solution already work?",
              "What is the smallest experiment that would prove value?",
@@ -22,7 +22,7 @@ SCENARIOS = ["Adoption grows from 100 to 1M users", "A malicious user tries to m
 
 def assess(description: str) -> dict:
     d = description.lower()
-    flagged = [k for k, pat in DIMENSIONS.items() if re.search(rf"\b(?:{pat})", d)]
+    flagged = [k for k, pat in DIMENSIONS.items() if re.search(rf"\b(?:{pat})\b", d)]
     return {"description": description, "flagged_dimensions": flagged, "questions": QUESTIONS, "scenarios": SCENARIOS,
             "note": "Keyword-flagged checklist, not an evaluation. Fill in with evidence; no scores without data."}
 
