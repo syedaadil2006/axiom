@@ -30,7 +30,7 @@ class LoopDetected(Exception):
 class Guard:
     max_tokens: int | None = None
     max_tool_calls: int | None = None
-    max_retries_per_action: int = 3
+    max_retries_per_action: int = 2
     max_seconds: float | None = None
     tokens: int = 0
     tool_calls: int = 0

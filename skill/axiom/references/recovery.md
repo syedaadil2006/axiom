@@ -7,5 +7,5 @@
 
 Anti-loop:
 - Fingerprint each attempt as (action, error signature). The same fingerprint twice = stop and switch strategy: narrow the problem, read more evidence, simplify, or try a different approach.
-- Retry budget default: 3 per step. When exhausted, report what was tried, the evidence, and the best hypothesis.
+- Budget: at most 3 attempts per step in total; the runtime guard stops at the 2nd identical failure. When exhausted, report what was tried, the evidence, and the best hypothesis.
 - Retry unchanged commands only for transient failures (network, lock, timeout).

@@ -21,7 +21,7 @@ flowchart LR
 
 ## Install
 ```bash
-git clone <this repo> && cd axiom
+git clone https://github.com/syedaadil2006/axiom && cd axiom
 pip install -e .            # Engine + `axiom` CLI (no runtime deps)
 axiom install claude        # copies the skill to ~/.claude/skills/axiom
 axiom install codex gemini copilot cursor --project path/to/repo
