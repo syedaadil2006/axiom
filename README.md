@@ -2,6 +2,10 @@
 
 *Think smarter. Consume less. Achieve more. Build responsibly.*
 
+![AXIOM demo: routing, secret scan and proof-of-work, real CLI output](docs/demo.gif)
+
+<sub>Real output from the `axiom` CLI, rendered by [docs/make_demo.py](docs/make_demo.py). The key in the demo is fake.</sub>
+
 AXIOM is a small, model-independent protocol for AI coding agents. It is not a model. It is:
 
 1. **AXIOM Core** (`skill/axiom/`): an Agent Skill with a ~530-token core and 7 reference files that are loaded only when the task needs them.

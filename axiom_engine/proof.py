@@ -47,7 +47,7 @@ def build(objective: str, criteria: list[str], checks: list[dict], status: str |
 
 
 def to_markdown(rec: dict) -> str:
-    lines = [f"# Proof of work — {rec['status'].upper()}", "", f"**Objective:** {rec['objective']}", f"**Created:** {rec['created']}", ""]
+    lines = [f"# Proof of work - {rec['status'].upper()}", "", f"**Objective:** {rec['objective']}", f"**Created:** {rec['created']}", ""]
     if rec["acceptance_criteria"]:
         lines += ["## Acceptance criteria", *[f"- {c}" for c in rec["acceptance_criteria"]], ""]
     lines += ["## Checks"] + ([f"- {'PASS' if c['passed'] else 'FAIL'} `{c['command']}` ({c['seconds']}s)" for c in rec["checks"]] or ["- none run"])
