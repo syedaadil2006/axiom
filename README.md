@@ -1,6 +1,26 @@
-# AXIOM — Adaptive eXecution, Intelligence & Outcome Management
+<div align="center">
 
-*Think smarter. Consume less. Achieve more. Build responsibly.*
+<img src="docs/banner.svg" alt="AXIOM: Think smarter. Consume less. Prove it." width="100%">
+
+<h1>AXIOM</h1>
+
+**An agent skill for Claude Code, Cursor, Codex, Gemini CLI, Copilot and any Agent Skills–compatible AI.**<br>
+It stops retry loops, refuses to call work "done" without a passing check, and keeps secrets out of logs, all locally.<br>
+Your agent loads a ~530-token core and only the rules each task needs.
+
+[![tests](https://github.com/syedaadil2006/axiom/actions/workflows/ci.yml/badge.svg)](https://github.com/syedaadil2006/axiom/actions/workflows/ci.yml)
+[![version](https://img.shields.io/badge/version-v0.1.0-f97316)](CHANGELOG.md)
+[![license](https://img.shields.io/badge/license-MIT-4c1)](LICENSE)
+[![stars](https://img.shields.io/github/stars/syedaadil2006/axiom?style=flat&color=0ea5e9)](https://github.com/syedaadil2006/axiom/stargazers)
+[![python](https://img.shields.io/badge/python-3.10%2B-22d3ee)](pyproject.toml)
+[![Agent Skills](https://img.shields.io/badge/Agent%20Skills-Claude%20Code%20%7C%20Cursor%20%7C%20Codex%20%7C%20Gemini-a855f7)](#compatibility)
+[![deps](https://img.shields.io/badge/runtime%20deps-0-3fb950)](pyproject.toml)
+
+*Adaptive eXecution, Intelligence & Outcome Management. Think smarter. Consume less. Achieve more. Build responsibly.*
+
+</div>
+
+---
 
 ![AXIOM demo: routing, secret scan and proof-of-work, real CLI output](docs/demo.gif)
 
