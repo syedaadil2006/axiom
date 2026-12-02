@@ -1,0 +1,29 @@
+{
+  "id": "2f510d00-adeb-47dc-81c4-c68735927341",
+  "created": "2026-12-02T13:37:48.008793+00:00",
+  "objective": "AXIOM v0.1 test suite",
+  "acceptance_criteria": [
+    "all unit tests pass"
+  ],
+  "activated_modules": [],
+  "checks": [
+    {
+      "command": "python -m pytest -q",
+      "exit_code": 0,
+      "passed": true,
+      "seconds": 2.61,
+      "output_tail": "......................                                                   [100%]\n22 passed in 1.48s\n"
+    }
+  ],
+  "assumptions": [],
+  "limitations": [],
+  "usage": {
+    "note": "not reported"
+  },
+  "environment": {
+    "python": "3.12.10",
+    "os": "Windows-11-10.0.26300-SP0"
+  },
+  "status": "verified",
+  "sha256": "486490fb23bb26cdecb31766afe3e8955e5498ee796e6aa6c53764541bf6add4"
+}
